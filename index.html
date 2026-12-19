@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Suniti | Personal Profile</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('profile-theme'); } catch (_) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f5f2;
+      --surface: #ffffff;
+      --text: #192d2c;
+      --muted: #536663;
+      --line: #dce5e0;
+      --accent: #176c60;
+      --badge: #e8f3ee;
+      --badge-text: #245b4e;
+      --shadow: 0 18px 50px rgba(28, 57, 48, .09);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101c1c;
+      --surface: #192a29;
+      --text: #e6f1ed;
+      --muted: #a8bdb6;
+      --line: #304441;
+      --accent: #86d9bd;
+      --badge: #263e36;
+      --badge-text: #a4e5cb;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 0; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(900px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 30px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: .86rem; font-weight: 700; letter-spacing: .04em; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: var(--bg); }
+    .theme-toggle { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); padding: 8px 12px; font-size: .8rem; font-weight: 600; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+    .theme-toggle svg { width: 17px; height: 17px; }
+    .switch { width: 30px; height: 18px; background: var(--line); border-radius: 20px; padding: 3px; }
+    .switch::after { content: ""; display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transition: transform .25s ease; }
+    [data-theme="dark"] .switch::after { transform: translateX(12px); }
+    .sun, [data-theme="dark"] .moon { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    main { display: flex; justify-content: center; padding: clamp(28px, 7vh, 80px) 0 40px; }
+    .card { width: min(100%, 720px); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); transition: background-color .25s ease, border-color .25s ease; }
+    .cover { height: 162px; position: relative; overflow: hidden; background: linear-gradient(115deg, #123c38 0%, #206859 58%, #328471 100%); }
+    .cover::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(90deg, transparent, #000); }
+    .rings { position: absolute; width: 260px; height: 260px; right: -18px; top: -102px; border: 1px solid rgba(205, 246, 226, .27); border-radius: 50%; box-shadow: 0 0 0 18px rgba(205,246,226,.06), 0 0 0 36px rgba(205,246,226,.08), 0 0 0 54px rgba(205,246,226,.06), 0 0 0 72px rgba(205,246,226,.05); }
+    .cover-label { position: absolute; top: 23px; left: 32px; color: #c4e6d7; font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .content { display: flow-root; position: relative; padding: 0 36px 32px; }
+    .avatar { position: relative; margin-top: -47px; width: 94px; height: 94px; border: 5px solid var(--surface); border-radius: 50%; display: grid; place-items: center; background: #d6eddf; color: #205c4c; font-family: Georgia, serif; font-size: 3.1rem; font-weight: 700; line-height: 1; }
+    h1 { margin: 16px 0 3px; font-size: clamp(2.15rem, 6vw, 3.15rem); letter-spacing: -.055em; line-height: 1.1; }
+    .role { overflow-wrap: anywhere; color: var(--accent); font-size: clamp(1rem, 2.6vw, 1.19rem); font-weight: 650; margin: 0; line-height: 1.5; }
+    .bio { color: var(--muted); margin: 14px 0 0; line-height: 1.65; font-size: 1rem; }
+    .section { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 21px; }
+    .section h2 { margin: 0 0 12px; font-size: .72rem; font-weight: 750; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: var(--badge); color: var(--badge-text); font-size: .85rem; font-weight: 650; }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .contact h2 { margin-bottom: 5px; }
+    .email { color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; text-decoration: none; }
+    .email:hover { text-decoration: underline; }
+    .contact-info { min-width: 0; max-width: 100%; }
+    .copy { display: inline-flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 12px; padding: 12px 17px; min-width: 126px; background: #176c60; color: #fff; font-size: .9rem; font-weight: 650; transition: background .2s ease, transform .2s ease; }
+    .copy:hover { background: #105449; }
+    .copy:active { transform: scale(.97); }
+    .copy svg { width: 17px; height: 17px; }
+    .status { margin: 0; color: var(--accent); font-size: .8rem; }
+    .status:not(:empty) { margin-top: 8px; }
+    .footer { text-align: center; padding: 0 0 24px; color: var(--muted); font-size: .75rem; letter-spacing: .06em; }
+    @media (max-width: 520px) {
+      .shell { width: calc(100% - 28px); }
+      .topbar { padding: 18px 0; }
+      main { padding: 20px 0 28px; }
+      .card { border-radius: 20px; }
+      .cover { height: 126px; }
+      .cover-label { left: 21px; top: 18px; }
+      .content { padding: 0 20px 20px; }
+      .avatar { width: 80px; height: 80px; margin-top: -40px; font-size: 2.5rem; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .copy { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span> Suniti</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+        <span id="theme-label">Light</span><span class="switch" aria-hidden="true"></span>
+      </button>
+    </header>
+    <main>
+      <article class="card" aria-labelledby="profile-name">
+        <div class="cover" aria-hidden="true"><span class="cover-label">Profile / 01</span><span class="rings"></span></div>
+        <div class="content">
+          <div class="avatar" aria-hidden="true">S</div>
+          <h1 id="profile-name">Suniti</h1>
+          <p class="role">AI/ML &amp; Full-Stack Software Engineer</p>
+          <p class="bio">I build intelligent, user-focused applications from machine learning to modern web interfaces.</p>
+          <section class="section" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Technical skills</h2>
+            <div class="badges"><span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">React.js</span></div>
+          </section>
+          <section class="section contact" aria-labelledby="contact-heading">
+            <div class="contact-info"><h2 id="contact-heading">Contact</h2><a class="email" href="mailto:sunitikesarwani06@gmail.com">sunitikesarwani06@gmail.com</a></div>
+            <button class="copy" id="copy-email" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+              <span id="copy-label">Copy Email</span>
+            </button>
+          </section>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">SUNITI &middot; PERSONAL PROFILE</footer>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    function updateThemeControls() {
+      const dark = root.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeLabel.textContent = dark ? 'Dark' : 'Light';
+    }
+    updateThemeControls();
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateThemeControls();
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) {}
+    });
+    const email = 'sunitikesarwani06@gmail.com';
+    const copyLabel = document.getElementById('copy-label');
+    const copyStatus = document.getElementById('copy-status');
+    let resetTimer;
+    function fallbackCopy() {
+      const previousFocus = document.activeElement;
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.top = '0';
+      field.style.left = '0';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      let success = false;
+      try { success = document.execCommand('copy'); } finally {
+        field.remove();
+        if (previousFocus instanceof HTMLElement) previousFocus.focus();
+      }
+      if (!success) throw new Error('Copy unavailable');
+    }
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(email); } catch (_) { fallbackCopy(); }
+        } else { fallbackCopy(); }
+        copyLabel.textContent = 'Copied!';
+        copyStatus.textContent = 'Email copied to clipboard.';
+      } catch (_) {
+        copyLabel.textContent = 'Copy Email';
+        copyStatus.textContent = 'Could not copy. Please select the email address to copy it.';
+      }
+      resetTimer = setTimeout(() => {
+        copyLabel.textContent = 'Copy Email';
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
